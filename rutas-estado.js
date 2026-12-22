@@ -155,7 +155,7 @@
         b.textContent = 'Entrega cerrada'; ef.textContent = v ? 'Se cerró el ' + largo(v) + ', 19:00.' : 'Ya pasó su clase.';
         var at = document.createElement('a'); at.className = 'atr'; at.target = '_blank'; at.rel = 'noopener'; at.textContent = 'Solicitar entrega atrasada →';
         at.setAttribute('data-e', e.querySelector('.k').textContent.split(' · ')[0] + ' · ' + e.querySelector('h4').textContent);
-        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Adjunta la justificación antes de enviarlo. Si después de iniciar sesión no aparece el mensaje nuevo, vuelve a tocar el botón: con la sesión ya abierta, Outlook lo abre redactado. También puedes usar «Copiar texto».';
+        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Adjunta la justificación antes de enviarlo.';
         var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'atc'; cp.textContent = 'Copiar texto';
         b.insertAdjacentElement('afterend', nt); b.insertAdjacentElement('afterend', cp); b.insertAdjacentElement('afterend', at);
       }
