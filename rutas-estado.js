@@ -153,9 +153,9 @@
       if (est === 'p') { b.textContent = 'Se habilita el ' + largo(desde); ef.innerHTML = '<b>Entrega:</b> ' + cuando; }
       else {
         b.textContent = 'Entrega cerrada'; ef.textContent = v ? 'Se cerró el ' + largo(v) + ', 19:00.' : 'Ya pasó su clase.';
-        var at = document.createElement('a'); at.className = 'atr'; at.textContent = 'Solicitar entrega atrasada →';
+        var at = document.createElement('a'); at.className = 'atr'; at.target = '_blank'; at.rel = 'noopener'; at.textContent = 'Solicitar entrega atrasada →';
         at.setAttribute('data-e', e.querySelector('.k').textContent.split(' · ')[0] + ' · ' + e.querySelector('h4').textContent);
-        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Envíalo desde tu correo institucional y adjunta la justificación.';
+        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Se abre tu correo institucional en Outlook. Adjunta la justificación antes de enviarlo.';
         b.insertAdjacentElement('afterend', nt); b.insertAdjacentElement('afterend', at);
       }
     }
@@ -164,8 +164,8 @@
     var m = '[APELLIDOS Y NOMBRES DEL ESTUDIANTE]';
     document.querySelectorAll('#entregas a.atr').forEach(function (a) {
       var en = a.getAttribute('data-e');
-      a.href = 'mailto:santiago.pazmino@ute.edu.ec?subject=' + encodeURIComponent('Solicitud de entrega atrasada – Dirección de Arte – ' + en) +
-        '&body=' + encodeURIComponent('Yo, ' + m + ', solicito se revise y se reciba el trabajo atrasado ' + en + ' por los siguientes motivos: [escribe aquí el motivo].\r\n\r\nEn archivo adjunto, la justificación correspondiente, avalada por el centro médico de la universidad o por el IESS.');
+      a.href = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('santiago.pazmino@ute.edu.ec') + '&subject=' + encodeURIComponent('Solicitud de entrega atrasada – Dirección de Arte – ' + en) +
+        '&body=' + encodeURIComponent('Yo, ' + m + ', solicito se revise y se reciba el trabajo atrasado ' + en + ' por los siguientes motivos: [escribe aquí el motivo].\n\nEn archivo adjunto, la justificación correspondiente, avalada por el centro médico de la universidad o por el IESS.');
     });
   };
   atrs();
