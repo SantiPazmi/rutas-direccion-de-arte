@@ -155,8 +155,9 @@
         b.textContent = 'Entrega cerrada'; ef.textContent = v ? 'Se cerró el ' + largo(v) + ', 19:00.' : 'Ya pasó su clase.';
         var at = document.createElement('a'); at.className = 'atr'; at.target = '_blank'; at.rel = 'noopener'; at.textContent = 'Solicitar entrega atrasada →';
         at.setAttribute('data-e', e.querySelector('.k').textContent.split(' · ')[0] + ' · ' + e.querySelector('h4').textContent);
-        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Se abre tu correo institucional en Outlook. Adjunta la justificación antes de enviarlo.';
-        b.insertAdjacentElement('afterend', nt); b.insertAdjacentElement('afterend', at);
+        var nt = document.createElement('p'); nt.className = 'atrn'; nt.textContent = 'Adjunta la justificación antes de enviarlo. Si después de iniciar sesión no aparece el mensaje nuevo, vuelve a tocar el botón: con la sesión ya abierta, Outlook lo abre redactado. También puedes usar «Copiar texto».';
+        var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'atc'; cp.textContent = 'Copiar texto';
+        b.insertAdjacentElement('afterend', nt); b.insertAdjacentElement('afterend', cp); b.insertAdjacentElement('afterend', at);
       }
     }
   });
@@ -164,11 +165,20 @@
     var m = '[APELLIDOS Y NOMBRES DEL ESTUDIANTE]';
     document.querySelectorAll('#entregas a.atr').forEach(function (a) {
       var en = a.getAttribute('data-e');
-      a.href = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('santiago.pazmino@ute.edu.ec') + '&subject=' + encodeURIComponent('Solicitud de entrega atrasada – Dirección de Arte – ' + en) +
-        '&body=' + encodeURIComponent('Yo, ' + m + ', solicito se revise y se reciba el trabajo atrasado ' + en + ' por los siguientes motivos: [escribe aquí el motivo].\n\nEn archivo adjunto, la justificación correspondiente, avalada por el centro médico de la universidad o por el IESS.');
+      var su = 'Solicitud de entrega atrasada – Dirección de Arte – ' + en;
+      var bo = 'Yo, ' + m + ', solicito se revise y se reciba el trabajo atrasado ' + en + ' por los siguientes motivos: [escribe aquí el motivo].\n\nEn archivo adjunto, la justificación correspondiente, avalada por el centro médico de la universidad o por el IESS.';
+      a.href = 'https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('santiago.pazmino@ute.edu.ec') + '&subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(bo);
+      var c = a.nextElementSibling; if (c && c.className === 'atc') c.setAttribute('data-c', 'Para: santiago.pazmino@ute.edu.ec\nAsunto: ' + su + '\n\n' + bo);
     });
   };
   atrs();
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('#entregas button.atc'); if (!b) return;
+    var t = b.getAttribute('data-c');
+    var ok = function () { b.textContent = 'Copiado ✓'; setTimeout(function () { b.textContent = 'Copiar texto'; }, 2500); };
+    var f = function () { var x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', ''); x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(x); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, f); else f();
+  });
 
   // Página de una ruta
   var n = +(document.body.getAttribute('data-ruta') || 0);
