@@ -169,6 +169,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.con{grid-template-columns:70px minmax(0,1fr);padding:14px;gap:12px}.fad .riel,.fad .lleno{left:34px}.fad .perilla{left:20px;width:36px}.fad .marca{width:28px}.rc,.cierre{grid-template-columns:64px minmax(0,1fr)}.rc .num,.cierre .num{font-size:42px}.celdas{gap:3px}.led{height:18px}}
 
+#entregas .etema{margin:22px 0 0;border-top:4px solid var(--uc);padding-top:10px}
+#entregas .etema>h3{margin:0 0 12px;font-size:20px}#entregas .etema>h3 span{color:var(--uc)}
+#entregas .elist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#entregas .ent{border:2px solid var(--line);padding:14px 16px}
+#entregas .ent .k{margin:0 0 4px;font-size:13px;color:var(--mut)}#entregas .ent .k a{color:var(--uc);font-weight:700;text-decoration:none}
+#entregas .ent h4{margin:0 0 6px;font-size:17px;line-height:1.25}
+#entregas .ent .ef{margin:0 0 10px;font-size:15px}
+.moodle{display:inline-block;background:var(--yel);color:#0b0b0b;border:2px solid var(--yel);border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;text-decoration:none}
+.moodle:hover,.moodle:focus-visible{background:transparent;color:var(--yel)}
+.moodle.off{background:transparent;color:var(--mut);border:2px dashed var(--mut);pointer-events:none;cursor:default}
+#entregas .ent.off{border-style:dashed;border-color:#555}#entregas .ent.off h4{color:var(--mut)}
+#entregas .ent.ya{border-color:var(--yel)}
+@media (max-width:900px){#entregas .elist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#entregas .elist{grid-template-columns:minmax(0,1fr)}}
+
 .pieces div{border-color:var(--uc)}.pieces b{color:var(--uc)}.pieces a{font-size:14px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">

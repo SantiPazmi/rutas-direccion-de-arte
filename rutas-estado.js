@@ -140,6 +140,21 @@
     pon(hoyN);
   }
 
+  // Entregas por tema: se habilitan cuando se abre su ruta y se cierran en la fecha de entrega, 19:00 de Ecuador.
+  var AHORA = window.RUTAS_AHORA_PRUEBA || new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 16);
+  document.querySelectorAll('#entregas .ent[data-r]').forEach(function (e) {
+    var r = +e.getAttribute('data-r'), v = e.getAttribute('data-vence'), ef = e.querySelector('.ef'), b = e.querySelector('.moodle');
+    var desde = abre(r) || F[1], fin = v ? v + 'T19:00' : null;
+    var est = AHORA.slice(0, 10) < desde ? 'p' : (fin ? (AHORA >= fin ? 'c' : 'a') : (dada(r) ? 'c' : 'a'));
+    var cuando = v ? largo(v) + ', 19:00' : '';
+    if (est === 'a') { ef.innerHTML = v ? '<b>Entrega hasta:</b> ' + cuando : 'Moodle no le pone fecha de entrega.'; e.classList.add('ya'); }
+    else {
+      e.classList.add('off'); b.classList.add('off'); b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true');
+      if (est === 'p') { b.textContent = 'Se habilita el ' + largo(desde); ef.innerHTML = '<b>Entrega:</b> ' + cuando; }
+      else { b.textContent = 'Entrega cerrada'; ef.textContent = v ? 'Se cerró el ' + largo(v) + ', 19:00.' : 'Ya pasó su clase.'; }
+    }
+  });
+
   // Página de una ruta
   var n = +(document.body.getAttribute('data-ruta') || 0);
   if (!n) return;
