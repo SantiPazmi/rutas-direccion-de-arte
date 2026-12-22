@@ -1,11 +1,12 @@
 /* Rutas de Dirección de Arte: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-da-v16';
+const VERSION = 'rutas-da-v17';
 const ARCHIVOS = [
   "./",
   "./cierre-unidad-1.html",
   "./cierre-unidad-2.html",
   "./cierre-unidad-3.html",
+  "./entregas.html",
   "./index.html",
   "./ruta-01.html",
   "./ruta-02.html",
