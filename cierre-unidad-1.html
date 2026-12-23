@@ -117,12 +117,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
  .orq .nodo circle{animation:entra 7s infinite}
  .orq .hilo{animation:hilo 7s infinite}
  .orq .cap{animation:sube 7s infinite}
- .orq .batuta{transform-origin:300px 214px;animation:batuta 1.75s ease-in-out infinite alternate}
+ .orq .batuta{transform-origin:300px 214px;animation:batuta 1s ease-in-out .06s infinite}
+ .orq .pulso{transform-origin:352px 180px;animation:pulso 1s ease-out .06s infinite}
 }
 @keyframes entra{0%,4%{fill:#0b0b0b;stroke:#f2f2f2}8%,18%{fill:var(--c);stroke:var(--c)}26%,100%{fill:#0b0b0b;stroke:#f2f2f2}}
 @keyframes hilo{0%,4%{opacity:.25;stroke:#f2f2f2}8%,18%{opacity:1;stroke:var(--c)}26%,100%{opacity:.25;stroke:#f2f2f2}}
 @keyframes sube{0%,4%{transform:translateY(0);fill:#f2f2f2}8%,18%{transform:translateY(-14px);fill:var(--c)}26%,100%{transform:translateY(0);fill:#f2f2f2}}
-@keyframes batuta{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes batuta{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes pulso{0%,40%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
+.orq .pulso{opacity:0}
 .useq{margin-top:4px}
 .con{border:2px solid var(--line);background:#000;padding:18px;margin-top:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px}
 .fad{position:relative;height:340px;touch-action:none;cursor:pointer;user-select:none}

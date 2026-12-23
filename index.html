@@ -101,7 +101,7 @@ footer{border-top:10px solid var(--ink)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:1000px){.rules,.pieces{grid-template-columns:repeat(2,minmax(0,1fr))}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.hero,.cols,.rules,.weeks,.duo,.terms,.pieces{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:minmax(0,1fr);gap:6px}}
-footer .cred{margin-top:14px;padding-top:12px;border-top:1px solid #444}footer .cred p{margin:0 0 6px}footer .cred .ct{font-weight:800;color:var(--acc);letter-spacing:.04em;text-transform:uppercase}
+footer .cred{margin-top:14px;padding-top:12px;border-top:1px solid #444}footer .cred p{margin:0 0 6px}footer .cred .ct{font-weight:800;color:var(--acc);letter-spacing:.04em;text-transform:uppercase}details.uso>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;border:2px solid var(--line);padding:12px 18px;min-height:56px}details.uso>summary::-webkit-details-marker{display:none}details.uso>summary h2{margin:0}.uso-i::before{content:"+";font-size:30px;font-weight:800;line-height:1;color:var(--yel)}details.uso[open]>.uso-i::before,details.uso[open] .uso-i::before{content:"−"}details.uso>summary:hover,details.uso>summary:focus-visible{border-color:var(--yel)}details.uso[open]>summary{margin-bottom:18px}
 .kick{color:var(--acc)}
 .cv{width:100%;display:block;background:#000;border:2px solid var(--line)}
 .orq text{font-family:Archivo,system-ui,sans-serif}
@@ -113,12 +113,15 @@ footer .cred{margin-top:14px;padding-top:12px;border-top:1px solid #444}footer .
  .orq .nodo circle{animation:entra 7s infinite}
  .orq .hilo{animation:hilo 7s infinite}
  .orq .cap{animation:sube 7s infinite}
- .orq .batuta{transform-origin:300px 214px;animation:batuta 1.75s ease-in-out infinite alternate}
+ .orq .batuta{transform-origin:300px 214px;animation:batuta 1s ease-in-out .06s infinite}
+ .orq .pulso{transform-origin:352px 180px;animation:pulso 1s ease-out .06s infinite}
 }
 @keyframes entra{0%,4%{fill:#0b0b0b;stroke:#f2f2f2}8%,18%{fill:var(--c);stroke:var(--c)}26%,100%{fill:#0b0b0b;stroke:#f2f2f2}}
 @keyframes hilo{0%,4%{opacity:.25;stroke:#f2f2f2}8%,18%{opacity:1;stroke:var(--c)}26%,100%{opacity:.25;stroke:#f2f2f2}}
 @keyframes sube{0%,4%{transform:translateY(0);fill:#f2f2f2}8%,18%{transform:translateY(-14px);fill:var(--c)}26%,100%{transform:translateY(0);fill:#f2f2f2}}
-@keyframes batuta{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes batuta{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes pulso{0%,40%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
+.orq .pulso{opacity:0}
 .useq{margin-top:4px}
 .con{border:2px solid var(--line);background:#000;padding:18px;margin-top:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px}
 .fad{position:relative;height:340px;touch-action:none;cursor:pointer;user-select:none}
@@ -203,19 +206,48 @@ footer .cred{margin-top:14px;padding-top:12px;border-top:1px solid #444}footer .
 <body>
 <header class="band"><div class="wrap">
 <div class="brand"><b>Rutas de Dirección de Arte</b><span>Universidad UTE · Diseño Gráfico</span></div>
-<div class="hero"><div><p class="kick">Universidad UTE · Dirección de Arte</p><h1>Rutas de Dirección de Arte</h1><p class="lead">Cada ruta es una clase y lleva el número de su sesión en el sílabo. En cada una ves qué es el tema, con qué herramientas y habilidades se trabaja, qué haces en clase y por tu cuenta, y qué resultado se espera.</p><div class="facts"><div><b>Programa</b>Suite de Adobe</div><div><b>Nivel</b>6.º · periodo 2026-2 · PROF00026</div><div><b>Horario</b>Lunes 11:00–13:00 · 2 h<br>Martes 9:00–11:00 · 2 h<br>Miércoles 14:00–16:00 · 2 h</div></div></div><div><svg class="cv orq" viewBox="0 0 600 340" role="img" aria-label="Infografía: el director de arte, como un director de orquesta, coordina a siete profesionales desde su consola">
-<rect x="14" y="14" width="250" height="26" fill="#0b0b0b"/><text x="24" y="32" fill="#f2f2f2" font-size="14" font-weight="700">El director de arte dirige la orquesta</text>
-<line class="hilo" x1="216" y1="292" x2="137" y2="258" style="--c:#ff2d4f;animation-delay:0.00s"/><line class="hilo" x1="244" y1="292" x2="167" y2="196" style="--c:#ff9a1f;animation-delay:1.00s"/><line class="hilo" x1="272" y1="292" x2="225" y2="152" style="--c:#ffd400;animation-delay:2.00s"/><line class="hilo" x1="300" y1="292" x2="300" y2="136" style="--c:#3ee07a;animation-delay:3.00s"/><line class="hilo" x1="328" y1="292" x2="375" y2="152" style="--c:#4fc3ff;animation-delay:4.00s"/><line class="hilo" x1="356" y1="292" x2="433" y2="196" style="--c:#a98bff;animation-delay:5.00s"/><line class="hilo" x1="384" y1="292" x2="463" y2="258" style="--c:#ff7ac8;animation-delay:6.00s"/>
-<g class="nodo" style="--c:#ff2d4f"><circle cx="137" cy="246" r="11" style="animation-delay:0.00s"/><text x="119" y="251" text-anchor="end">Diseño gráfico</text></g><g class="nodo" style="--c:#ff9a1f"><circle cx="167" cy="184" r="11" style="animation-delay:1.00s"/><text x="149" y="189" text-anchor="end">Fotografía</text></g><g class="nodo" style="--c:#ffd400"><circle cx="225" cy="140" r="11" style="animation-delay:2.00s"/><text x="207" y="145" text-anchor="end">Ilustración</text></g><g class="nodo" style="--c:#3ee07a"><circle cx="300" cy="124" r="11" style="animation-delay:3.00s"/><text x="300" y="106" text-anchor="middle">Redacción</text></g><g class="nodo" style="--c:#4fc3ff"><circle cx="375" cy="140" r="11" style="animation-delay:4.00s"/><text x="393" y="145" text-anchor="start">Audiovisual</text></g><g class="nodo" style="--c:#a98bff"><circle cx="433" cy="184" r="11" style="animation-delay:5.00s"/><text x="451" y="189" text-anchor="start">Web y redes</text></g><g class="nodo" style="--c:#ff7ac8"><circle cx="463" cy="246" r="11" style="animation-delay:6.00s"/><text x="481" y="251" text-anchor="start">Producción</text></g>
-<circle cx="300" cy="186" r="13" fill="#f2f2f2"/>
-<path d="M300 200 L300 238 M300 210 L276 228 M300 210 L318 222" stroke="#f2f2f2" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g class="batuta"><line x1="300" y1="214" x2="352" y2="180" stroke="#ff2d4f" stroke-width="3" stroke-linecap="round"/></g>
-<rect x="198" y="270" width="204" height="58" fill="#1a1a1a" stroke="#f2f2f2" stroke-width="2"/>
-<line x1="216" y1="282" x2="216" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="207" y="304" width="18" height="9" style="--c:#ff2d4f;animation-delay:0.00s"/><line x1="244" y1="282" x2="244" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="235" y="304" width="18" height="9" style="--c:#ff9a1f;animation-delay:1.00s"/><line x1="272" y1="282" x2="272" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="263" y="304" width="18" height="9" style="--c:#ffd400;animation-delay:2.00s"/><line x1="300" y1="282" x2="300" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="291" y="304" width="18" height="9" style="--c:#3ee07a;animation-delay:3.00s"/><line x1="328" y1="282" x2="328" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="319" y="304" width="18" height="9" style="--c:#4fc3ff;animation-delay:4.00s"/><line x1="356" y1="282" x2="356" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="347" y="304" width="18" height="9" style="--c:#a98bff;animation-delay:5.00s"/><line x1="384" y1="282" x2="384" y2="320" stroke="#555" stroke-width="3"/><rect class="cap" x="375" y="304" width="18" height="9" style="--c:#ff7ac8;animation-delay:6.00s"/>
-<text x="300" y="336" text-anchor="middle" fill="#a8a8a8" font-size="11">la consola del director: un canal por profesional</text>
-</svg><p class="cap">El director de arte no toca todos los instrumentos: decide cuándo y cómo entra cada profesional, como un director de orquesta frente a su consola.</p></div></div>
+<div class="hero"><div><p class="kick">Universidad UTE · Dirección de Arte</p><h1>Rutas de Dirección de Arte</h1><p class="lead">Cada ruta es una clase y lleva el número de su sesión en el sílabo. En cada una ves qué es el tema, con qué herramientas y habilidades se trabaja, qué haces en clase y por tu cuenta, y qué resultado se espera.</p><div class="facts"><div><b>Programa</b>Suite de Adobe</div><div><b>Nivel</b>6.º · periodo 2026-2 · PROF00026</div><div><b>Horario</b>Lunes 11:00–13:00 · 2 h<br>Martes 9:00–11:00 · 2 h<br>Miércoles 14:00–16:00 · 2 h</div></div></div><div><figure class="anim-ini" role="img" aria-label="Animación: el director de arte marca el compás con la batuta y, en cada tiempo, entra uno de los siete profesionales que coordina; abajo, el compás con un tiempo por profesional.">
+<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect width="640" height="380" fill="#000"/>
+<text x="40" y="34" class="ai-tit">El director de arte dirige la orquesta</text>
+<line class="ai-hilo" x1="346" y1="176" x2="124" y2="188" style="--c:#ff2d4f;animation-delay:0s"/><line class="ai-hilo" x1="346" y1="176" x2="161" y2="137" style="--c:#ff9a1f;animation-delay:1s"/><line class="ai-hilo" x1="346" y1="176" x2="231" y2="103" style="--c:#ffd400;animation-delay:2s"/><line class="ai-hilo" x1="346" y1="176" x2="320" y2="90" style="--c:#3ee07a;animation-delay:3s"/><line class="ai-hilo" x1="346" y1="176" x2="409" y2="103" style="--c:#4fc3ff;animation-delay:4s"/><line class="ai-hilo" x1="346" y1="176" x2="479" y2="137" style="--c:#a98bff;animation-delay:5s"/><line class="ai-hilo" x1="346" y1="176" x2="516" y2="188" style="--c:#ff7ac8;animation-delay:6s"/>
+<g style="--c:#ff2d4f"><circle cx="124" cy="188" r="12" class="ai-nodo" style="animation-delay:0s"/><text x="124" y="220" text-anchor="middle" class="ai-nom">Diseño gráfico</text></g><g style="--c:#ff9a1f"><circle cx="161" cy="137" r="12" class="ai-nodo" style="animation-delay:1s"/><text x="141" y="142" text-anchor="end" class="ai-nom">Fotografía</text></g><g style="--c:#ffd400"><circle cx="231" cy="103" r="12" class="ai-nodo" style="animation-delay:2s"/><text x="211" y="108" text-anchor="end" class="ai-nom">Ilustración</text></g><g style="--c:#3ee07a"><circle cx="320" cy="90" r="12" class="ai-nodo" style="animation-delay:3s"/><text x="320" y="70" text-anchor="middle" class="ai-nom">Redacción</text></g><g style="--c:#4fc3ff"><circle cx="409" cy="103" r="12" class="ai-nodo" style="animation-delay:4s"/><text x="429" y="108" text-anchor="start" class="ai-nom">Audiovisual</text></g><g style="--c:#a98bff"><circle cx="479" cy="137" r="12" class="ai-nodo" style="animation-delay:5s"/><text x="499" y="142" text-anchor="start" class="ai-nom">Web y redes</text></g><g style="--c:#ff7ac8"><circle cx="516" cy="188" r="12" class="ai-nodo" style="animation-delay:6s"/><text x="516" y="220" text-anchor="middle" class="ai-nom">Producción</text></g>
+<circle cx="320" cy="170" r="14" class="ai-dir"/>
+<path d="M320 186V232M320 196l-26 18M320 196l20 12M320 232l-14 30M320 232l14 30" class="ai-cuerpo"/>
+<g class="ai-batuta"><line x1="340" y1="208" x2="390" y2="172" class="ai-vara"/><circle cx="390" cy="172" r="8" class="ai-pulso"/></g>
+<text x="40" y="300" class="ai-txt">Compás · un tiempo por profesional</text>
+<line x1="60" y1="320" x2="580" y2="320" class="ai-reg"/>
+<path d="M102 312l8 8-8 8-8-8z" style="--c:#ff2d4f;animation-delay:0s" class="ai-tiempo"/><path d="M176 312l8 8-8 8-8-8z" style="--c:#ff9a1f;animation-delay:1s" class="ai-tiempo"/><path d="M250 312l8 8-8 8-8-8z" style="--c:#ffd400;animation-delay:2s" class="ai-tiempo"/><path d="M324 312l8 8-8 8-8-8z" style="--c:#3ee07a;animation-delay:3s" class="ai-tiempo"/><path d="M399 312l8 8-8 8-8-8z" style="--c:#4fc3ff;animation-delay:4s" class="ai-tiempo"/><path d="M473 312l8 8-8 8-8-8z" style="--c:#a98bff;animation-delay:5s" class="ai-tiempo"/><path d="M547 312l8 8-8 8-8-8z" style="--c:#ff7ac8;animation-delay:6s" class="ai-tiempo"/>
+<g class="ai-x"><line x1="60" y1="306" x2="60" y2="352" class="ai-cabezal"/><circle cx="60" cy="352" r="6" class="ai-punto"/></g>
+</svg>
+<style>
+.anim-ini{margin:0}.anim-ini svg{width:100%;height:auto;display:block;border:2px solid var(--line,#333);background:#000}
+.anim-ini .ai-tit{fill:var(--ink,#f2f2f2);font:700 15px system-ui,sans-serif}
+.anim-ini .ai-txt{fill:var(--mut,#8a8a8a);font:600 13px system-ui,sans-serif}
+.anim-ini .ai-nom{fill:var(--ink,#f2f2f2);font:700 13px system-ui,sans-serif}
+.anim-ini .ai-nodo{fill:#000;stroke:var(--ink,#f2f2f2);stroke-width:2;animation:ai-entra 7s infinite}
+.anim-ini .ai-hilo{stroke:var(--ink,#f2f2f2);stroke-width:1.5;opacity:.2;animation:ai-hilo 7s infinite}
+.anim-ini .ai-dir{fill:var(--ink,#f2f2f2)}
+.anim-ini .ai-cuerpo{stroke:var(--ink,#f2f2f2);stroke-width:5;stroke-linecap:round;fill:none}
+.anim-ini .ai-batuta{transform-box:view-box;transform-origin:340px 208px;animation:ai-batuta 1s ease-in-out .06s infinite}
+.anim-ini .ai-vara{stroke:#ff2d4f;stroke-width:3;stroke-linecap:round}
+.anim-ini .ai-pulso{fill:none;stroke:#ff2d4f;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ai-pulso 1s ease-out .06s infinite}
+.anim-ini .ai-reg{stroke:var(--line,#333);stroke-width:2}
+.anim-ini .ai-tiempo{fill:#000;stroke:var(--c);stroke-width:2;animation:ai-tiempo 7s infinite}
+.anim-ini .ai-cabezal{stroke:#ff5a36;stroke-width:2}
+.anim-ini .ai-punto{fill:#ff5a36}
+.anim-ini .ai-x{animation:ai-x 7s linear infinite}
+@keyframes ai-entra{0%,4%{fill:#000;stroke:#f2f2f2}8%,18%{fill:var(--c);stroke:var(--c)}26%,100%{fill:#000;stroke:#f2f2f2}}
+@keyframes ai-hilo{0%,4%{opacity:.2;stroke:#f2f2f2}8%,18%{opacity:1;stroke:var(--c)}26%,100%{opacity:.2;stroke:#f2f2f2}}
+@keyframes ai-tiempo{0%,4%{fill:#000}8%,18%{fill:var(--c)}26%,100%{fill:#000}}
+@keyframes ai-batuta{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+@keyframes ai-pulso{0%,40%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes ai-x{from{transform:translateX(0)}to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){.anim-ini *{animation:none!important}.anim-ini .ai-nodo{fill:var(--c);stroke:var(--c)}}
+</style>
+</figure><p class="cap">El director de arte no toca todos los instrumentos: decide cuándo y cómo entra cada profesional, como un director de orquesta frente a su consola.</p></div></div>
 </div></header>
-<main><section class="band"><div class="wrap"><h2>Cómo se usan las rutas</h2><div class="rules"><div><h3>Esta página es para consultar</h3><p>Aquí ves qué se espera en cada clase y cómo se hace. No se sube nada a esta página.</p></div><div><h3>Se trabaja con calma</h3><p>Cada ejercicio se hace en clase, con tiempo para probar, equivocarse y corregir.</p></div><div><h3>Tu diario de diseño</h3><p>Desde la Ruta 7 llevas un diario de diseño: decisiones, intentos y lo que aprendiste.</p></div><div><h3>La IA se declara siempre</h3><p>Cada ruta dice el nivel de IA permitido. Si la usas, declaras herramienta y alcance en APA 7.</p></div></div>
+<main><section class="band"><div class="wrap"><details class="uso"><summary><h2>Cómo se usan las rutas</h2><span class="uso-i" aria-hidden="true"></span></summary><div class="rules"><div><h3>Esta página es para consultar</h3><p>Aquí ves qué se espera en cada clase y cómo se hace. No se sube nada a esta página.</p></div><div><h3>Se trabaja con calma</h3><p>Cada ejercicio se hace en clase, con tiempo para probar, equivocarse y corregir.</p></div><div><h3>Tu diario de diseño</h3><p>Desde la Ruta 7 llevas un diario de diseño: decisiones, intentos y lo que aprendiste.</p></div><div><h3>La IA se declara siempre</h3><p>Cada ruta dice el nivel de IA permitido. Si la usas, declaras herramienta y alcance en APA 7.</p></div></div>
  <div class="sec"><h3>Niveles de uso de IA</h3><p><span class="ia no">No permitido · IANP</span> No se usa IA. <span class="ia acot">Acotado · IAA</span> Uso acotado a lo que dice la ruta, siempre declarado. <span class="ia amp">Amplio, con declaración · IAAD</span> Uso amplio, justificado y declarado.</p></div></div></section>
 <section class="band" id="consola"><div class="wrap">
 <h2>Consola del recorrido</h2>
