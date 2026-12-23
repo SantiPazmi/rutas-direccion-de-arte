@@ -1,6 +1,6 @@
 /* Rutas de Dirección de Arte: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-da-v26';
+const VERSION = 'rutas-da-v27';
 const ARCHIVOS = [
   "./",
   "./cierre-unidad-1.html",
@@ -60,6 +60,10 @@ const ARCHIVOS = [
   "./calendario.js",
   "./rutas-estado.js",
   "./solicitudes.js",
+  "./evaluacion.html",
+  "./evaluacion.js",
+  "./evaluacion-datos.js",
+  "./logo-ute.png",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512-maskable.png",
